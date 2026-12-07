@@ -42,6 +42,10 @@ A run that has already finished does not see new files until the next run starts
 
 Anyone who can write to the inbox directory can instruct the agent with the same authority as the user who started it. Keep the directory private to the user running the agent. See [SECURITY.md](SECURITY.md).
 
+## Release
+
+Publishing runs from `.github/workflows/publish.yml` with npm trusted publishing (OIDC, no token) and provenance. Bump `version` in `package.json`, commit, and push the matching `v<version>` tag. The workflow checks that the tag matches `package.json`, runs the checks through `prepack`, and skips versions already on npm.
+
 ## License
 
 MIT

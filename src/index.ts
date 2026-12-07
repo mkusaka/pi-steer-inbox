@@ -1,6 +1,6 @@
 import { readdir } from "node:fs/promises";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { drainInbox, formatMessages, pendingMessageNames, resolveInboxDir } from "./core.js";
+import { drainInbox, formatMessages, pendingMessageNames, resolveInboxDir } from "./core.ts";
 
 const CUSTOM_TYPE = "steer-inbox";
 

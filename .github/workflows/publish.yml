@@ -4,7 +4,6 @@ on:
   push:
     tags:
       - "v*.*.*"
-  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -30,5 +29,18 @@ jobs:
           package-manager-cache: false
           registry-url: "https://registry.npmjs.org"
       - run: pnpm install --frozen-lockfile
-      - run: npm install -g npm@^11.15.0
-      - run: npm publish --provenance --access public
+      - name: Check the tag matches package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: test "$TAG" = "v$(node -p 'require("./package.json").version')"
+      # Trusted publishing (OIDC, no token) needs npm 11.5.1+, which Node 24 ships.
+      # prepack runs `pnpm run check` before the tarball is built.
+      - name: Publish unless this version is already on npm
+        run: |
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published"
+          else
+            npm publish --provenance --access public
+          fi

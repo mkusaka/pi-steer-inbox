@@ -1,6 +1,6 @@
 {
   "name": "pi-steer-inbox",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Steer a running Pi session from the outside: drop a file into an inbox directory and it reaches the model at the next turn boundary.",
   "keywords": [
     "inbox",
@@ -41,7 +41,7 @@
     "format": "oxfmt --check .",
     "format:fix": "oxfmt --write .",
     "lint": "oxlint src test",
-    "test": "tsx --test test/*.test.ts",
+    "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "check": "pnpm run format && pnpm run lint && pnpm run typecheck && pnpm run test",
     "prepack": "pnpm run check"
@@ -51,14 +51,13 @@
     "@types/node": "^26.6.11",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"
   },
   "engines": {
-    "node": ">=22.6.0"
+    "node": ">=22.18.0"
   },
   "packageManager": "pnpm@12.26.0",
   "omp": {
