@@ -1,6 +1,6 @@
 {
   "name": "pi-steer-inbox",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Steer a running Pi session from the outside: drop a file into an inbox directory and it reaches the model at the next turn boundary.",
   "keywords": [
     "inbox",
