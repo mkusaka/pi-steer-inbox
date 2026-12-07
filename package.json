@@ -48,11 +48,11 @@
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "^1.8.0",
-    "@types/node": "^24.10.1",
-    "oxfmt": "0.73.0",
-    "oxlint": "1.80.0",
-    "tsx": "^4.20.6",
-    "typescript": "^5.9.3"
+    "@types/node": "^26.6.11",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"
@@ -60,7 +60,7 @@
   "engines": {
     "node": ">=22.6.0"
   },
-  "packageManager": "pnpm@11.22.0",
+  "packageManager": "pnpm@12.26.0",
   "omp": {
     "extensions": [
       "./src/index.ts"
